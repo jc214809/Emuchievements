@@ -108,6 +108,17 @@ const GeneralSettings: VFC = () =>
 					description={t('settingsShowAchievementsPrefixesDescription')}
 				/>
 			</PanelSectionRow>
+		<PanelSectionRow>
+	<ToggleField
+		label={t("settingsRpcs3Enabled")}
+		checked={settings.general.rpcs3_enabled ?? true}
+		onChange={async (checked) => {
+			settings.general.rpcs3_enabled = checked;
+			await settings.writeSettings();
+		}}
+		description={t("settingsRpcs3EnabledDescription")}
+		/>
+	</PanelSectionRow>
 		</PanelSection>
 	</div>);
 };

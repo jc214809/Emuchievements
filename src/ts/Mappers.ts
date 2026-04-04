@@ -33,6 +33,12 @@ function getAchievementTitle(achievement: Achievement, showAchievedStatePrefixes
 }
 
 function getAchievementImage(achievement: Achievement) {
+
+	const strImage = (achievement as any).strImage;
+	if (strImage) {
+		return strImage;
+	}
+
 	const { badgeName } = achievement;
 
 	if (achievement.dateEarned) {

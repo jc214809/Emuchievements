@@ -5,6 +5,8 @@
 	"settingsStoreCategory": "Add Store Category Icon",
 	"settingsShowAchievementsPrefixes": "Show achievements prefixes",
 	"settingsShowAchievementsPrefixesDescription": "Show or hide prefixes [ACHIEVED] & [NOT ACHIEVED] from achievement name. For some games may need a full Steam Deck restart to actualize changes.",
+	"settingsRpcs3Enabled": "RPCS3 Trophies",
+	"settingsRpcs3EnabledDescription": "Show PS3 trophies from RPCS3",
 	"settingsRetroAchievements": "RetroAchievements",
 	"settingsCustomIdsOverrides": "Custom IDs Overrides",
 	"settingsCustomIdsOverridesSave": "Save",

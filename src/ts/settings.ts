@@ -46,6 +46,7 @@ export type GeneralData = {
 	 * Enabled or disable showing prefixes like `[ACHIEVED]` & `[NOT ACHIEVED]`
 	 */
 	show_achieved_state_prefixes: boolean,
+	rpcs3_enabled: boolean,
 };
 
 export const CONFIG_VERSION = "1.1.0";
@@ -64,6 +65,7 @@ const DEFAULT_CONFIG: SettingsData = {
 		game_page: true,
 		store_category: true,
 		show_achieved_state_prefixes: true,
+		rpcs3_enabled: true,
 	},
 };
 

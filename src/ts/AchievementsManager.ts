@@ -287,6 +287,32 @@ export class AchievementManager implements Manager
 		{
 			const launchCommand = `${shortcut.strShortcutExe} ${shortcut.strShortcutLaunchOptions}`;
 			this.logger.debug(`${app_id} launchCommand: `, launchCommand);
+		this.logger.debug(`${app_id} checking rpcs3, enabled: ${this.state.settings.general.rpcs3_enabled}`);
+
+		if (this.state.settings.general.rpcs3_enabled) {
+			try {
+				if (await call<[string], boolean>("is_rpcs3_game", launchCommand)) {
+					const hdd0Path = `${await call<[], string>("get_home_path")}/.var/app/net.rpcs3.RPCS3/config/rpcs3/dev_hdd0`;
+					const trophyData = await call<[string, string], any>("get_rpcs3_trophies", hdd0Path, launchCommand);
+					
+					if (trophyData && trophyData.Achievements) {
+						const game = rawGameToGame(trophyData);
+
+						console.log("RPCS3 game after rawGameToGame:", JSON.stringify(game).substring(0, 200));
+    					console.log("RPCS3 game.achievements:", game.achievements);
+
+						return {
+							game: game,
+							last_updated_at: new Date(),
+							game_id: 0,
+							md5: "rpcs3"
+						};
+					}
+				}
+			} catch (e) {
+				this.logger.error(`${app_id} RPCS3 check failed:`, e);
+			}
+		}
 			const rom = launchCommand?.match(new RegExp(romRegex, "i"))?.[0];
 			this.logger.debug(`${app_id} rom: `, rom);
 			if (rom)
@@ -432,10 +458,10 @@ export class AchievementManager implements Manager
 
 	processRetroAchievements(retro: AchievementsData): FetchedAchievements
 	{
-		if (Object.values(retro.game.achievements).length == 0)
-		{
-			return loadingFetchedAchievements;
-		}
+		if (!retro.game.achievements || Object.values(retro.game.achievements).length == 0)
+    {
+        return loadingFetchedAchievements;
+    }
 
 		const { achievements, numDistinctPlayersCasual } = retro.game;
 
