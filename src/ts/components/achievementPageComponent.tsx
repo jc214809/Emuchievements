@@ -26,7 +26,7 @@ const AchievementItem: VFC<AchievementItemProps> = ({ achievement }) =>
 		}}>
 			<img
 				src={achievement.strImage}
-				style={{ width: "48px", height: "48px", borderRadius: "4px", flexShrink: 0, WebkitFilter: "grayscale(100%)"} as any}
+				style={{ width: "48px", height: "48px", borderRadius: "4px", flexShrink: 0}}
 			/>
 			<div style={{ flex: 1, minWidth: 0 }}>
 				<div style={{ fontWeight: "bold", fontSize: "13px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
